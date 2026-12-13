@@ -48,7 +48,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
 });
 
 Route::prefix('pembina')->name('pembina.')->middleware(['auth', "role:pembina,admin"])->group(function () {
-    Route::get('/dashboard', [PembinaDashboardController::class, 'index'])->name('dashboard');
+    Route::get('/dashboard', [PembinaDashboardController::class, 'index']);
     Route::get('/spareparts', [MasterDataController::class, 'spareparts'])->name('spareparts.index');
     Route::get('/spareparts/{id}/detail', [MasterDataController::class, 'showSparepart'])->name('spareparts.show');
     Route::get('/spareparts/{id}/edit', [MasterDataController::class, 'editSparepart'])->name('spareparts.edit');
@@ -70,8 +70,8 @@ Route::prefix('pembina')->name('pembina.')->middleware(['auth', "role:pembina,ad
     Route::get('/akun', [AuditOperasionalController::class, 'akun'])->name('akun.index');
     Route::post('/akun', [AuditOperasionalController::class, 'storeAkun'])->name('akun.store');
     Route::patch('/akun/{id}/toggle', [AuditOperasionalController::class, 'toggleAkun'])->name('akun.toggle');
-    Route::get('/profil', [ProfilController::class, 'edit'])->name('profil.edit');
-    Route::put('/profil', [ProfilController::class, 'update'])->name('profil.update');
+    Route::get('/profil', [ProfilController::class, 'edit']);
+    Route::put('/profil', [ProfilController::class, 'update']);
 });
 
 Route::middleware(['auth'])->group(function () {
@@ -108,7 +108,7 @@ Route::delete('/pembina/jasa-supplier/jasa/{id}', [\App\Http\Controllers\Pembina
 
 Route::middleware(['auth'])->group(function () {
     Route::get('/pembina/profil', [\App\Http\Controllers\ProfilController::class, 'edit'])->name('pembina.profil.edit');
-    Route::put('/pembina/profil', [\App\Http\Controllers\ProfilController::class, 'update'])->name('pembina.profil.update');
+    Route::put('/pembina/profil', [\App\Http\Controllers\ProfilController::class, 'update']);
 });
 
 Route::middleware(['auth'])->group(function () {
