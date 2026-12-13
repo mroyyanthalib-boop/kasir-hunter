@@ -18,10 +18,11 @@
                 </div>
                 <div class="field">
                     <label>Mekanik Bertugas</label>
-                    <select name="mekanik_id">
-                        <option value="">-- Pilih Mekanik --</option>
-                        @foreach($mekaniks as $m)<option value="{{ $m->id }}">{{ $m->nama }} ({{ $m->spesialisasi }})</option>@endforeach
-                    </select>
+                    <input type="text" name="mekanik_nama" list="hg-mekanik-list" placeholder="Ketik nama mekanik atau pilih dari daftar..." autocomplete="off">
+<input type="hidden" name="mekanik_id" value="">
+<datalist id="hg-mekanik-list">
+@foreach($mekaniks as $m)<option value="id }}">{{ $m->nama }} ({{ $m->spesialisasi }})"></option>@endforeach
+</datalist>
                 </div>
             </div>
             <div class="field"><label>Keluhan / Permintaan Servis</label><textarea name="keluhan" rows="2"></textarea></div>

@@ -30,6 +30,21 @@ class WorkOrderController extends Controller
 
     public function store(Request $request)
     {
+        // hg_resolve_mekanik_input: dukung pilih mekanik maupun ketik nama mekanik baru
+        $inputMekanikNama = trim((string) ($request->input('mekanik_nama') ?? ''));
+        if ($inputMekanikNama !== '') {
+            $existingMek = \Illuminate\Support\Facades\DB::table('mekaniks')->where('nama', $inputMekanikNama)->first();
+            if ($existingMek) {
+                $resolvedMekanikId = $existingMek->id;
+            } else {
+                $insMek = ['nama' => $inputMekanikNama];
+                if (\Illuminate\Support\Facades\Schema::hasColumn('mekaniks', 'created_at')) $insMek['created_at'] = now();
+                if (\Illuminate\Support\Facades\Schema::hasColumn('mekaniks', 'updated_at')) $insMek['updated_at'] = now();
+                $resolvedMekanikId = \Illuminate\Support\Facades\DB::table('mekaniks')->insertGetId($insMek);
+            }
+            $request->merge(['mekanik_id' => $resolvedMekanikId, 'nama_mekanik' => $inputMekanikNama, 'mekanik' => $inputMekanikNama]);
+        }
+
         $v = $request->validate([
             'pelanggan_id'    => ['nullable', 'integer'],
             'mekanik_id'      => ['nullable', 'integer'],

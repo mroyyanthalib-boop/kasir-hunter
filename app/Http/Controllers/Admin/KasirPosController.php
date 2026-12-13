@@ -36,6 +36,11 @@ class KasirPosController extends Controller
 
     public function store(Request $request)
     {
+        foreach (['harga_jual', 'harga_modal', 'stok', 'stok_minimum'] as $numField) {
+            if (request()->has($numField) && request($numField) !== null) {
+                request()->merge([$numField => preg_replace('/[^0-9]/', '', (string) request($numField))]);
+            }
+        }
         $request->validate([
             'pelanggan_id'      => ['nullable', 'integer'],
             'work_order_id'     => ['nullable', 'integer'],

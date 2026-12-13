@@ -28,9 +28,13 @@
                         <tr><th>Tipe Kendaraan</th><td>{{ $sp->tipe_kendaraan ?? '-' }}</td></tr>
                         <tr><th>Lokasi Rak</th><td>{{ $sp->lokasi_rak ?? '-' }}</td></tr>
                         <tr><th>Stok / Minimum</th><td><span class="badge">{{ $sp->stok }} {{ $sp->satuan }}</span> (Min: {{ $sp->stok_minimum }})</td></tr>
-                        <tr><th>Harga Modal (HPP)</th><td>Rp {{ number_format($sp->harga_modal, 0, ',', '.') }}</td></tr>
+                        @if(auth()->user()->role === 'pembina')
+<tr><th>Harga Modal (HPP)</th><td>Rp {{ number_format($sp->harga_modal, 0, ',', '.') }}</td></tr>
+@endif
                         <tr><th>Harga Jual</th><td style="font-weight:700;">Rp {{ number_format($sp->harga_jual, 0, ',', '.') }}</td></tr>
-                        <tr><th>Margin / Unit</th><td style="font-weight:700;color:#1d4ed8;">Rp {{ number_format($sp->harga_jual - $sp->harga_modal, 0, ',', '.') }}</td></tr>
+                        @if(auth()->user()->role === 'pembina')
+<tr><th>Margin / Unit</th><td style="font-weight:700;color:#1d4ed8;">Rp {{ number_format($sp->harga_jual - $sp->harga_modal, 0, ',', '.') }}</td></tr>
+@endif
                     </tbody>
                 </table>
             </div>

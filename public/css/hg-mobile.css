@@ -1,0 +1,206 @@
+/* === HUNTER GARAGE: ANDROID & IPHONE RESPONSIVE UI/UX === */
+@media (max-width: 991px) {
+    html, body {
+        width: 100% !important;
+        max-width: 100vw !important;
+        overflow-x: hidden !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    /* Reset total .app-frame & .main-col agar konten melebar penuh 100% tanpa sisa ruang sidebar */
+    .app-frame,
+    main.main-col,
+    .main-col,
+    .app-wrapper,
+    .main-wrapper,
+    .layout-container {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100vw !important;
+        min-width: 0 !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Sidebar berubah menjadi Slide-Over Drawer */
+    aside.sidebar,
+    aside,
+    nav.sidebar,
+    .sidebar {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        bottom: 0 !important;
+        width: 272px !important;
+        max-width: 82vw !important;
+        height: 100dvh !important;
+        z-index: 9999 !important;
+        transform: translateX(-105%) !important;
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+        overflow-y: auto !important;
+        padding-top: max(18px, env(safe-area-inset-top)) !important;
+        padding-bottom: max(24px, env(safe-area-inset-bottom)) !important;
+        box-shadow: 12px 0 32px rgba(15, 23, 42, 0.18) !important;
+    }
+
+    body.hg-drawer-open aside.sidebar,
+    body.hg-drawer-open aside,
+    body.hg-drawer-open nav.sidebar,
+    body.hg-drawer-open .sidebar {
+        transform: translateX(0) !important;
+    }
+
+    /* Backdrop gelap saat drawer terbuka */
+    #hg-mobile-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.45);
+        backdrop-filter: blur(2px);
+        -webkit-backdrop-filter: blur(2px);
+        z-index: 9990;
+    }
+    body.hg-drawer-open #hg-mobile-backdrop {
+        display: block;
+    }
+
+    /* Header atas (.top-greet) melebar penuh & rapi */
+    .top-greet,
+    header,
+    .topbar,
+    .navbar {
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 990 !important;
+        width: 100% !important;
+        max-width: 100vw !important;
+        margin: 0 !important;
+        padding: max(10px, env(safe-area-inset-top)) 14px 10px 14px !important;
+        box-sizing: border-box !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 8px !important;
+        flex-wrap: nowrap !important;
+    }
+
+    #hg-mobile-menu-btn {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 11px;
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        color: #0f172a;
+        font-size: 20px;
+        font-weight: 700;
+        cursor: pointer;
+        flex-shrink: 0;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Semua wrapper halaman di dalam .main-col menumpuk vertikal dengan padding lega */
+    .main-col > div,
+    [class*="-page" i],
+    .hg-js-page {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        padding: 14px 14px calc(84px + env(safe-area-inset-bottom)) 14px !important;
+        gap: 14px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Card / Section di dalam halaman melebar 100% tanpa saling menjepit */
+    .main-col section,
+    .hg-js-box,
+    [class*="-box" i],
+    [class*="-card" i] {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Grid kartu statistik -> 2 kolom lega di HP */
+    [class*="grid" i],
+    [class*="stats" i],
+    [class*="cards" i] {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    /* Baris input di dalam form (seperti .hg-js-row-3) menumpuk vertikal rapi */
+    [class*="row-" i],
+    form [class*="grid" i],
+    form [class*="flex" i] {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 10px !important;
+    }
+
+    /* Cegah iOS Safari auto-zoom saat user mengetik */
+    input, select, textarea {
+        width: 100% !important;
+        max-width: 100% !important;
+        font-size: 16px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Tabel lebar penuh & bisa di-scroll horizontal dengan mulus tanpa melipat kata secara vertikal */
+    table {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        border-collapse: collapse !important;
+    }
+
+    table th,
+    table td {
+        white-space: nowrap !important;
+        padding: 10px 12px !important;
+        font-size: 13.5px !important;
+    }
+
+    /* Modal / Popup responsif di layar HP */
+    [id*="modal" i] > div,
+    [class*="modal" i] > div {
+        width: 94vw !important;
+        max-width: 94vw !important;
+        max-height: 88dvh !important;
+        overflow-y: auto !important;
+        margin: auto !important;
+        padding: 16px !important;
+        border-radius: 16px !important;
+    }
+}
+
+@media (max-width: 400px) {
+    [class*="grid" i],
+    [class*="stats" i],
+    [class*="cards" i] {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (min-width: 992px) {
+    #hg-mobile-menu-btn,
+    #hg-mobile-backdrop {
+        display: none !important;
+    }
+}

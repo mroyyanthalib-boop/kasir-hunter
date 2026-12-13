@@ -434,6 +434,7 @@
         </div>
         <form method="POST" action="{{ route('logout') }}" style="margin:0;">
           @csrf
+<input type="hidden" name="harga_modal" value="0">
           <button type="submit" class="btn btn-soft">Keluar</button>
         </form>
       </div>
@@ -1081,6 +1082,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     <form id="hgBulkSpForm" action="{{ url(request()->is('admin*') ? '/admin/spareparts-bulk-import' : '/pembina/spareparts-bulk-import') }}" method="POST" enctype="multipart/form-data" style="display:block !important;width:100% !important;">
       @csrf
+<input type="hidden" name="harga_modal" value="0">
       <div style="margin-bottom:14px;">
         <label style="display:block;font-size:12.5px;font-weight:800;color:#0f172a;margin-bottom:6px;">
           Cara 1: Copy-Paste Langsung dari Excel / Google Sheets
@@ -1156,6 +1158,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     <form id="hgBulkDelForm" action="{{ url(request()->is('admin*') ? '/admin/spareparts-bulk-delete' : '/pembina/spareparts-bulk-delete') }}" method="POST" onsubmit="return hgConfirmBulkDelete()" style="display:flex;flex-direction:column;min-height:0;flex:1;">
       @csrf
+<input type="hidden" name="harga_modal" value="0">
       <div id="hgBulkDelList" style="overflow-y:auto;border:1px solid #e2e8f0;border-radius:14px;max-height:360px;margin-bottom:16px;">
         @forelse($activeSpForBulkDel as $spItem)
           @php

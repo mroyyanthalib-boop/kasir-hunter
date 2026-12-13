@@ -33,6 +33,11 @@ class ProdukController extends Controller
 
     public function store(Request $request)
     {
+        foreach (['harga_jual', 'harga_modal', 'stok', 'stok_minimum'] as $numField) {
+            if (request()->has($numField) && request($numField) !== null) {
+                request()->merge([$numField => preg_replace('/[^0-9]/', '', (string) request($numField))]);
+            }
+        }
         $validated = $request->validate([
             'kode_produk' => ['required', 'string', 'max:50', 'unique:produks,kode_produk'],
             'nama_produk' => ['required', 'string', 'max:255'],
@@ -84,6 +89,11 @@ class ProdukController extends Controller
 
     public function update(Request $request, Produk $produk)
     {
+        foreach (['harga_jual', 'harga_modal', 'stok', 'stok_minimum'] as $numField) {
+            if (request()->has($numField) && request($numField) !== null) {
+                request()->merge([$numField => preg_replace('/[^0-9]/', '', (string) request($numField))]);
+            }
+        }
         $validated = $request->validate([
             'kode_produk' => ['required', 'string', 'max:50', 'unique:produks,kode_produk,' . $produk->id],
             'nama_produk' => ['required', 'string', 'max:255'],

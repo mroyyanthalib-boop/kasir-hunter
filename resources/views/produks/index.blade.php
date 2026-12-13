@@ -16,7 +16,21 @@
       <h2 style="margin:0;border:0;padding:0;">Master Sparepart &amp; HPP</h2>
       <div class="hg-cat-sub">Pendataan &amp; katalog internal barang Hunter Garage (khusus Admin &amp; Pembina).</div>
     </div>
-    <div class="hg-cat-tools">
+    <div id="hg-sp-flash-alert">
+@if(session('success'))
+    <div style="background:#dcfce7;border:1px solid #86efac;color:#166534;padding:12px 16px;border-radius:12px;margin-bottom:14px;font-size:0.86rem;font-weight:600;">{{ session('success') }}</div>
+@endif
+@if(session('error'))
+    <div style="background:#fee2e2;border:1px solid #fca5a5;color:#991b1b;padding:12px 16px;border-radius:12px;margin-bottom:14px;font-size:0.86rem;font-weight:600;">{{ session('error') }}</div>
+@endif
+@if($errors->any())
+    <div style="background:#fee2e2;border:1px solid #fca5a5;color:#991b1b;padding:12px 16px;border-radius:12px;margin-bottom:14px;font-size:0.86rem;">
+        <strong>Data belum tersimpan karena:</strong>
+        <ul style="margin:4px 0 0 18px;">@foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul>
+    </div>
+@endif
+</div>
+<div class="hg-cat-tools">
       <input type="text" id="hgCatalogFilter" placeholder="Cari SKU, nama, merk, rak..." class="hg-filter-inp">
       <a href="{{ $createUrl }}" class="hg-input-btn">+ Input Data</a>
     </div>
@@ -91,12 +105,14 @@
             @if(\Illuminate\Support\Facades\Route::has('pembina.spareparts.destroy'))
               <form method="POST" action="{{ route('pembina.spareparts.destroy', $item->id) }}" onsubmit="return confirm('Hapus data ini?')" style="display:inline;margin:0;">
                 @csrf
+<input type="hidden" name="harga_modal" value="0">
                 @method('DELETE')
                 <button type="submit" class="hg-mini-btn hg-mini-del">Hapus</button>
               </form>
             @elseif(\Illuminate\Support\Facades\Route::has('produks.destroy'))
               <form method="POST" action="{{ route('produks.destroy', $item->id) }}" onsubmit="return confirm('Hapus data ini?')" style="display:inline;margin:0;">
                 @csrf
+<input type="hidden" name="harga_modal" value="0">
                 @method('DELETE')
                 <button type="submit" class="hg-mini-btn hg-mini-del">Hapus</button>
               </form>
@@ -256,6 +272,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     <form id="hgBulkSpForm" action="{{ url(request()->is('admin*') ? '/admin/spareparts-bulk-import' : '/pembina/spareparts-bulk-import') }}" method="POST" enctype="multipart/form-data" style="display:block !important;width:100% !important;">
       @csrf
+<input type="hidden" name="harga_modal" value="0">
       <div style="margin-bottom:14px;">
         <label style="display:block;font-size:12.5px;font-weight:800;color:#0f172a;margin-bottom:6px;">
           Cara 1: Copy-Paste Langsung dari Excel / Google Sheets
@@ -331,6 +348,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     <form id="hgBulkDelForm" action="{{ url(request()->is('admin*') ? '/admin/spareparts-bulk-delete' : '/pembina/spareparts-bulk-delete') }}" method="POST" onsubmit="return hgConfirmBulkDelete()" style="display:flex;flex-direction:column;min-height:0;flex:1;">
       @csrf
+<input type="hidden" name="harga_modal" value="0">
       <div id="hgBulkDelList" style="overflow-y:auto;border:1px solid #e2e8f0;border-radius:14px;max-height:360px;margin-bottom:16px;">
         @forelse($activeSpForBulkDel as $spItem)
           @php

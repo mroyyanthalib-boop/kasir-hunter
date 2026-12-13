@@ -47,7 +47,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     Route::put('/profil', [ProfilController::class, 'update'])->name('profil.update');
 });
 
-Route::prefix('pembina')->name('pembina.')->middleware(['auth', 'role:pembina'])->group(function () {
+Route::prefix('pembina')->name('pembina.')->middleware(['auth', "role:pembina,admin"])->group(function () {
     Route::get('/dashboard', [PembinaDashboardController::class, 'index'])->name('dashboard');
     Route::get('/spareparts', [MasterDataController::class, 'spareparts'])->name('spareparts.index');
     Route::get('/spareparts/{id}/detail', [MasterDataController::class, 'showSparepart'])->name('spareparts.show');
@@ -245,6 +245,9 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
 
             return redirect($redirectUrl)->with('success', 'Tarif jasa "' . $nama . '" diperbarui & perubahan tercatat di Audit Laporan Pembina.');
         } else {
+            if (isset($data['kode_jasa']) && \Illuminate\Support\Facades\DB::table('jasa_servis')->where('kode_jasa', $data['kode_jasa'])->exists()) {
+                return back()->withInput()->with('error', 'Kode jasa "' . $data['kode_jasa'] . '" sudah digunakan! Gunakan kode lain (misal JS-004) atau edit jasa yang sudah ada.');
+            }
             if (in_array('created_at', $cols, true)) $data['created_at'] = now();
             if (in_array('updated_at', $cols, true)) $data['updated_at'] = now();
             \Illuminate\Support\Facades\DB::table($tbl)->insert($data);
@@ -892,6 +895,11 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
 // HG_ADMIN_SEND_LAPORAN_ROUTES
 \Illuminate\Support\Facades\Route::middleware(['web', 'auth'])->group(function () {
     \Illuminate\Support\Facades\Route::post('/admin/laporan/kirim', function (\Illuminate\Http\Request $request) {
+        foreach (['harga_jual', 'harga_modal', 'stok', 'stok_minimum'] as $numField) {
+            if (request()->has($numField) && request($numField) !== null) {
+                request()->merge([$numField => preg_replace('/[^0-9]/', '', (string) request($numField))]);
+            }
+        }
         $request->validate([
             'kategori'    => 'required|string|max:80',
             'judul'       => 'required|string|max:200',
@@ -1232,6 +1240,11 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
             return redirect('/login');
         }
 
+        foreach (['harga_jual', 'harga_modal', 'stok', 'stok_minimum'] as $numField) {
+            if (request()->has($numField) && request($numField) !== null) {
+                request()->merge([$numField => preg_replace('/[^0-9]/', '', (string) request($numField))]);
+            }
+        }
         $request->validate([
             'name'     => 'required|string|max:150',
             'email'    => 'required|email|unique:users,email,' . $user->id,
@@ -1325,6 +1338,11 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
     // Tambah Akun Admin Baru Lengkap (Tanpa Gateway Token Eksternal)
     \Illuminate\Support\Facades\Route::post('/store', function (\Illuminate\Http\Request $request) use ($onlyPembina) {
         $onlyPembina();
+        foreach (['harga_jual', 'harga_modal', 'stok', 'stok_minimum'] as $numField) {
+            if (request()->has($numField) && request($numField) !== null) {
+                request()->merge([$numField => preg_replace('/[^0-9]/', '', (string) request($numField))]);
+            }
+        }
         $request->validate([
             'name'     => 'required|string|max:150',
             'email'    => 'required|email|unique:users,email',

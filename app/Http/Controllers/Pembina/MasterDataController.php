@@ -31,20 +31,30 @@ class MasterDataController extends Controller
 
     public function storeSparepart(Request $request)
     {
+        if (!request()->filled('harga_modal')) { request()->merge(['harga_modal' => 0]); }
+        if (!request()->filled('stok')) { request()->merge(['stok' => 0]); }
+        if (!request()->filled('stok_minimum')) { request()->merge(['stok_minimum' => 0]); }
+        foreach (['harga_jual', 'harga_modal', 'stok', 'stok_minimum'] as $numField) {
+            if (request()->has($numField) && request($numField) !== null) {
+                request()->merge([$numField => preg_replace('/[^0-9]/', '', (string) request($numField))]);
+            }
+        }
         $v = $request->validate([
-            'kode_sku'       => ['required', 'string', 'max:50', 'unique:spareparts,kode_sku'],
-            'nama_sparepart' => ['required', 'string', 'max:200'],
-            'kategori'       => ['nullable', 'string', 'max:100'],
+            'kode_sku'       => ['nullable', 'string', 'max:50'],
+            'nama_sparepart' => ['required', 'string', 'max:150'],
             'merk'           => ['nullable', 'string', 'max:100'],
-            'tipe_kendaraan' => ['nullable', 'string', 'max:120'],
+            'tipe_kendaraan' => ['nullable', 'string', 'max:100'],
+            'harga_modal'    => ['nullable', 'numeric', 'min:0'],
+            'harga_jual'     => ['required', 'numeric', 'min:0'],
+            'stok'           => ['nullable', 'integer', 'min:0'],
+            'stok_minimum'   => ['nullable', 'integer', 'min:0'],
             'lokasi_rak'     => ['nullable', 'string', 'max:50'],
-            'satuan'         => ['nullable', 'string', 'max:30'],
-            'stok_minimum'   => ['required', 'integer', 'min:0'],
-            'harga_modal'    => ['required', 'integer', 'min:0'],
-            'harga_jual'     => ['required', 'integer', 'min:0'],
-            'stok'           => ['integer', 'min:0'],
-            'foto'           => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+            'foto'           => ['nullable', 'image', 'max:4096'],
         ]);
+        if (empty($v['kode_sku'])) { $v['kode_sku'] = isset($sp) && !empty($sp->kode_sku) ? $sp->kode_sku : ('SP-' . strtoupper(substr(uniqid(), -6))); }
+        $v['harga_modal'] = (int) ($v['harga_modal'] ?? 0);
+        $v['stok'] = (int) ($v['stok'] ?? 0);
+        if (empty($v['kode_sku'])) { $v['kode_sku'] = isset($sp) && !empty($sp->kode_sku) ? $sp->kode_sku : ('SP-' . strtoupper(substr(uniqid(), -6))); }
 
         $fotoName = null;
         if ($request->hasFile('foto')) {
@@ -74,19 +84,27 @@ class MasterDataController extends Controller
     public function updateSparepart(Request $request, int $id)
     {
         $sp = DB::table('spareparts')->whereNull('deleted_at')->where('id', $id)->firstOrFail();
+        foreach (['harga_jual', 'harga_modal', 'stok', 'stok_minimum'] as $numField) {
+            if (request()->has($numField) && request($numField) !== null) {
+                request()->merge([$numField => preg_replace('/[^0-9]/', '', (string) request($numField))]);
+            }
+        }
         $v = $request->validate([
-            'kode_sku'       => ['required', 'string', 'max:50', 'unique:spareparts,kode_sku,' . $id],
-            'nama_sparepart' => ['required', 'string', 'max:200'],
-            'kategori'       => ['nullable', 'string', 'max:100'],
+            'kode_sku'       => ['nullable', 'string', 'max:50'],
+            'nama_sparepart' => ['required', 'string', 'max:150'],
             'merk'           => ['nullable', 'string', 'max:100'],
-            'tipe_kendaraan' => ['nullable', 'string', 'max:120'],
+            'tipe_kendaraan' => ['nullable', 'string', 'max:100'],
+            'harga_modal'    => ['nullable', 'numeric', 'min:0'],
+            'harga_jual'     => ['required', 'numeric', 'min:0'],
+            'stok'           => ['nullable', 'integer', 'min:0'],
+            'stok_minimum'   => ['nullable', 'integer', 'min:0'],
             'lokasi_rak'     => ['nullable', 'string', 'max:50'],
-            'satuan'         => ['nullable', 'string', 'max:30'],
-            'stok_minimum'   => ['required', 'integer', 'min:0'],
-            'harga_modal'    => ['required', 'integer', 'min:0'],
-            'harga_jual'     => ['required', 'integer', 'min:0'],
-            'foto'           => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+            'foto'           => ['nullable', 'image', 'max:4096'],
         ]);
+        if (empty($v['kode_sku'])) { $v['kode_sku'] = isset($sp) && !empty($sp->kode_sku) ? $sp->kode_sku : ('SP-' . strtoupper(substr(uniqid(), -6))); }
+        $v['harga_modal'] = (int) ($v['harga_modal'] ?? 0);
+        $v['stok'] = (int) ($v['stok'] ?? 0);
+        if (empty($v['kode_sku'])) { $v['kode_sku'] = isset($sp) && !empty($sp->kode_sku) ? $sp->kode_sku : ('SP-' . strtoupper(substr(uniqid(), -6))); }
 
         $fotoName = $sp->foto;
         if ($request->hasFile('foto')) {
@@ -131,11 +149,27 @@ class MasterDataController extends Controller
 
     public function storeJasa(Request $request)
     {
+        foreach (['harga_jual', 'harga_modal', 'stok', 'stok_minimum'] as $numField) {
+            if (request()->has($numField) && request($numField) !== null) {
+                request()->merge([$numField => preg_replace('/[^0-9]/', '', (string) request($numField))]);
+            }
+        }
         $v = $request->validate([
-            'kode_jasa' => ['required', 'string', 'max:40', 'unique:jasa_servis,kode_jasa'],
-            'nama_jasa' => ['required', 'string', 'max:150'],
-            'tarif'     => ['required', 'integer', 'min:0'],
+            'kode_sku'       => ['nullable', 'string', 'max:50'],
+            'nama_sparepart' => ['required', 'string', 'max:150'],
+            'merk'           => ['nullable', 'string', 'max:100'],
+            'tipe_kendaraan' => ['nullable', 'string', 'max:100'],
+            'harga_modal'    => ['nullable', 'numeric', 'min:0'],
+            'harga_jual'     => ['required', 'numeric', 'min:0'],
+            'stok'           => ['nullable', 'integer', 'min:0'],
+            'stok_minimum'   => ['nullable', 'integer', 'min:0'],
+            'lokasi_rak'     => ['nullable', 'string', 'max:50'],
+            'foto'           => ['nullable', 'image', 'max:4096'],
         ]);
+        if (empty($v['kode_sku'])) { $v['kode_sku'] = isset($sp) && !empty($sp->kode_sku) ? $sp->kode_sku : ('SP-' . strtoupper(substr(uniqid(), -6))); }
+        $v['harga_modal'] = (int) ($v['harga_modal'] ?? 0);
+        $v['stok'] = (int) ($v['stok'] ?? 0);
+        if (empty($v['kode_sku'])) { $v['kode_sku'] = isset($sp) && !empty($sp->kode_sku) ? $sp->kode_sku : ('SP-' . strtoupper(substr(uniqid(), -6))); }
         DB::table('jasa_servis')->insert($v + ['estimasi_menit' => 30, 'is_active' => true, 'created_at' => now(), 'updated_at' => now()]);
         return back()->with('success', 'Tarif jasa servis ditambahkan.');
     }
@@ -148,11 +182,27 @@ class MasterDataController extends Controller
 
     public function storeSupplier(Request $request)
     {
+        foreach (['harga_jual', 'harga_modal', 'stok', 'stok_minimum'] as $numField) {
+            if (request()->has($numField) && request($numField) !== null) {
+                request()->merge([$numField => preg_replace('/[^0-9]/', '', (string) request($numField))]);
+            }
+        }
         $v = $request->validate([
-            'nama_supplier' => ['required', 'string', 'max:150'],
-            'kontak'        => ['nullable', 'string', 'max:80'],
-            'alamat'        => ['nullable', 'string'],
+            'kode_sku'       => ['nullable', 'string', 'max:50'],
+            'nama_sparepart' => ['required', 'string', 'max:150'],
+            'merk'           => ['nullable', 'string', 'max:100'],
+            'tipe_kendaraan' => ['nullable', 'string', 'max:100'],
+            'harga_modal'    => ['nullable', 'numeric', 'min:0'],
+            'harga_jual'     => ['required', 'numeric', 'min:0'],
+            'stok'           => ['nullable', 'integer', 'min:0'],
+            'stok_minimum'   => ['nullable', 'integer', 'min:0'],
+            'lokasi_rak'     => ['nullable', 'string', 'max:50'],
+            'foto'           => ['nullable', 'image', 'max:4096'],
         ]);
+        if (empty($v['kode_sku'])) { $v['kode_sku'] = isset($sp) && !empty($sp->kode_sku) ? $sp->kode_sku : ('SP-' . strtoupper(substr(uniqid(), -6))); }
+        $v['harga_modal'] = (int) ($v['harga_modal'] ?? 0);
+        $v['stok'] = (int) ($v['stok'] ?? 0);
+        if (empty($v['kode_sku'])) { $v['kode_sku'] = isset($sp) && !empty($sp->kode_sku) ? $sp->kode_sku : ('SP-' . strtoupper(substr(uniqid(), -6))); }
         DB::table('suppliers')->insert($v + ['created_at' => now(), 'updated_at' => now()]);
         return back()->with('success', 'Supplier ditambahkan.');
     }
@@ -165,6 +215,11 @@ class MasterDataController extends Controller
 
     public function updateJasa(\Illuminate\Http\Request $request, $id)
     {
+        foreach (['harga_jual', 'harga_modal', 'stok', 'stok_minimum'] as $numField) {
+            if (request()->has($numField) && request($numField) !== null) {
+                request()->merge([$numField => preg_replace('/[^0-9]/', '', (string) request($numField))]);
+            }
+        }
         $request->validate([
             'kode_jasa' => 'required|string|max:50',
             'nama_jasa' => 'required|string|max:150',
@@ -181,6 +236,11 @@ class MasterDataController extends Controller
 
     public function updateSupplier(\Illuminate\Http\Request $request, $id)
     {
+        foreach (['harga_jual', 'harga_modal', 'stok', 'stok_minimum'] as $numField) {
+            if (request()->has($numField) && request($numField) !== null) {
+                request()->merge([$numField => preg_replace('/[^0-9]/', '', (string) request($numField))]);
+            }
+        }
         $request->validate([
             'nama_supplier' => 'required|string|max:150',
             'kontak' => 'nullable|string|max:100',
@@ -198,7 +258,12 @@ class MasterDataController extends Controller
         public function storeOpname(\Illuminate\Http\Request $request)
     {
         try {
-            $request->validate([
+            foreach (['harga_jual', 'harga_modal', 'stok', 'stok_minimum'] as $numField) {
+            if (request()->has($numField) && request($numField) !== null) {
+                request()->merge([$numField => preg_replace('/[^0-9]/', '', (string) request($numField))]);
+            }
+        }
+        $request->validate([
                 'sparepart_id' => 'required',
                 'stok' => 'required|numeric|min:0',
                 'alasan_selisih' => 'nullable|string|max:255',
@@ -269,6 +334,8 @@ class MasterDataController extends Controller
                     'user_id'        => auth()->id() ?? 1,
                     'created_by'     => auth()->id() ?? 1,
                     'tanggal_opname' => now()->toDateString(),
+            'stok_sistem' => (int) ($sp->stok ?? $sparepart->stok ?? 0),
+            'stok_fisik' => (int) ($request->stok_fisik ?? 0),
                     'tanggal'        => now()->toDateString(),
                     'created_at'     => now(),
                     'updated_at'     => now(),

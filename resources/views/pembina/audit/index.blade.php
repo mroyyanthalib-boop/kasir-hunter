@@ -120,7 +120,7 @@
               <td class="hg-au-bold">{{ $skuBarang }}</td>
               <td><span class="hg-au-chip">{{ $jenis }}</span></td>
               <td class="hg-au-accent">{{ $perubahan }}</td>
-              <td class="hg-au-bold">{{ $sebelum }} &rarr; {{ $sesudah }}</td>
+              <td class="hg-au-dim"><strong>{{ $sebelum ?? $stokSebelum ?? $stok_sebelum ?? 0 }}</strong> &rarr; <strong>{{ $sesudah ?? $stokSesudah ?? $stok_sesudah ?? (($sebelum ?? 0) + (int) ($perubahan ?? 0)) }}</strong></td>
               <td class="hg-au-dim">{{ $ref }}</td>
               <td class="hg-au-dim">{{ $petugas }}</td>
               <td class="hg-au-dim">{{ $catatan }}</td>

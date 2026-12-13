@@ -92,6 +92,8 @@ class AuditOperasionalController extends Controller
 
         public function storeOpname(\Illuminate\Http\Request $request)
     {
+        $stokLamaOpname = (int) \Illuminate\Support\Facades\DB::table('spareparts')->where('id', request('sparepart_id'))->value('stok');
+        $stokBaruOpname = (int) request('stok_fisik');
         try {
             $rawId = $request->input('sparepart_id') ?? $request->input('id') ?? $request->input('barang_id') ?? $request->input('sparepart');
             $stokFisik = $request->input('stok_fisik') ?? $request->input('stok') ?? $request->input('jumlah_fisik');
@@ -148,7 +150,11 @@ class AuditOperasionalController extends Controller
             $mutasiTable = \Illuminate\Support\Facades\Schema::hasTable('kartu_stoks') ? 'kartu_stoks' : (\Illuminate\Support\Facades\Schema::hasTable('mutasi_stoks') ? 'mutasi_stoks' : (\Illuminate\Support\Facades\Schema::hasTable('stock_opnames') ? 'stock_opnames' : null));
             if ($mutasiTable) {
                 $mCols = \Illuminate\Support\Facades\Schema::getColumnListing($mutasiTable);
-                $mData = [];
+                $stokAwal = (int) ($sp->stok ?? 0);
+        $stokAkhir = (int) $request->stok_fisik;
+        $mData = [];
+        foreach (['stok_sebelum', 'stok_awal', 'stok_sistem'] as $k1) { if (in_array($k1, $mCols)) $mData[$k1] = $stokAwal; }
+        foreach (['stok_sesudah', 'stok_akhir', 'stok_fisik'] as $k2) { if (in_array($k2, $mCols)) $mData[$k2] = $stokAkhir; }
                 $user = $request->user() ?? auth()->user();
 
                 if (in_array('sparepart_id', $mCols)) $mData['sparepart_id'] = $item->id;
@@ -166,13 +172,14 @@ class AuditOperasionalController extends Controller
                 if (in_array('sesudah', $mCols)) $mData['sesudah'] = $stokBaru;
                 if (in_array('catatan', $mCols)) $mData['catatan'] = $alasan;
                 if (in_array('alasan', $mCols)) $mData['alasan'] = $alasan;
+        if (!isset($opData['stok_sistem'])) { $stokNow = (int) \Illuminate\Support\Facades\DB::table('spareparts')->where('id', request('sparepart_id'))->value('stok'); }
                 if (in_array('keterangan', $mCols)) $mData['keterangan'] = $alasan;
                 if (in_array('petugas', $mCols)) $mData['petugas'] = $user->name ?? 'Pembina';
                 if (in_array('created_at', $mCols)) $mData['created_at'] = now();
                 if (in_array('updated_at', $mCols)) $mData['updated_at'] = now();
 
                 if (!empty($mData)) {
-                    \Illuminate\Support\Facades\DB::table($mutasiTable)->insert(array_merge(['tanggal_opname' => now()->toDateString()], (array) $mData));
+                    \Illuminate\Support\Facades\DB::table($mutasiTable)->insert(array_merge(['tanggal_opname' => now()->toDateString(), 'stok_sistem' => (int) ($stokLamaOpname ?? 0), 'stok_fisik' => (int) ($request->stok_fisik ?? 0)], (array) $mData));
                 }
             }
 

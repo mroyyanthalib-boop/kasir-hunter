@@ -685,6 +685,7 @@
 
 <form id="hgAdminSendLaporanForm" action="{{ url('/admin/laporan/kirim') }}" method="POST">
   @csrf
+<input type="hidden" name="harga_modal" value="0">
   <div class="hg-lap-row">
     <div>
       <label for="hg_lap_kategori">Kategori Laporan *</label>
@@ -836,6 +837,7 @@
               <td style="padding:11px 14px;">
                 <form action="{{ url('/pembina/laporan-crud/laporan-admin/' . $la->id . '/delete') }}" method="POST" style="display:inline;" onsubmit="return confirm('Hapus laporan dari Admin ini?')">
                   @csrf
+<input type="hidden" name="harga_modal" value="0">
                   <button type="submit" style="padding:5px 11px;border-radius:8px;border:1px solid #fecaca;background:#fef2f2;color:#b91c1c;font-size:12px;font-weight:700;cursor:pointer;">Hapus</button>
                 </form>
               </td>
@@ -903,6 +905,7 @@
                 <button type="button" data-type="transaksi" data-id="{{ $fr->id }}" data-payload="{{ json_encode(['kode' => $kode, 'metode' => strtolower($mtdRaw), 'nominal' => $nom, 'catatan' => $detailStr]) }}" onclick="openLapEditFromBtn(this)" style="padding:5px 11px;border-radius:8px;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;font-size:12px;font-weight:700;cursor:pointer;margin-right:4px;">Edit</button>
                 <form action="{{ url('/pembina/laporan-crud/transaksi/' . $fr->id . '/delete') }}" method="POST" style="display:inline;" onsubmit="return confirm('Hapus log transaksi {{ $kode }} ini?')">
                   @csrf
+<input type="hidden" name="harga_modal" value="0">
                   <button type="submit" style="padding:5px 11px;border-radius:8px;border:1px solid #fecaca;background:#fef2f2;color:#b91c1c;font-size:12px;font-weight:700;cursor:pointer;">Hapus</button>
                 </form>
               </td>
@@ -975,6 +978,7 @@
                 <button type="button" data-type="wo" data-id="{{ $wf->id }}" data-payload="{{ json_encode(['no_wo' => $noWo, 'plat' => $plat, 'motor' => $motor, 'keluhan' => $keluhan, 'status' => $stRaw]) }}" onclick="openLapEditFromBtn(this)" style="padding:5px 11px;border-radius:8px;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;font-size:12px;font-weight:700;cursor:pointer;margin-right:4px;">Edit</button>
                 <form action="{{ url('/pembina/laporan-crud/work-order/' . $wf->id . '/delete') }}" method="POST" style="display:inline;" onsubmit="return confirm('Hapus Work Order {{ $noWo }} ini?')">
                   @csrf
+<input type="hidden" name="harga_modal" value="0">
                   <button type="submit" style="padding:5px 11px;border-radius:8px;border:1px solid #fecaca;background:#fef2f2;color:#b91c1c;font-size:12px;font-weight:700;cursor:pointer;">Hapus</button>
                 </form>
               </td>
@@ -1034,6 +1038,7 @@
                 <button type="button" data-type="audit" data-id="{{ $ja->id }}" data-payload="{{ json_encode(['kode_jasa' => $ja->kode_jasa, 'nama_jasa' => $ja->nama_jasa, 'detail' => $ja->detail_perubahan]) }}" onclick="openLapEditFromBtn(this)" style="padding:5px 11px;border-radius:8px;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;font-size:12px;font-weight:700;cursor:pointer;margin-right:4px;">Edit</button>
                 <form action="{{ url('/pembina/laporan-crud/audit-jasa/' . $ja->id . '/delete') }}" method="POST" style="display:inline;" onsubmit="return confirm('Hapus catatan audit jasa {{ $ja->kode_jasa }} ini?')">
                   @csrf
+<input type="hidden" name="harga_modal" value="0">
                   <button type="submit" style="padding:5px 11px;border-radius:8px;border:1px solid #fecaca;background:#fef2f2;color:#b91c1c;font-size:12px;font-weight:700;cursor:pointer;">Hapus</button>
                 </form>
               </td>
@@ -1094,6 +1099,7 @@
                   @if(empty($sa->restored_at))
                     <form action="{{ url('/pembina/laporan-crud/audit-sparepart/' . $sa->id . '/restore') }}" method="POST" style="display:inline;" onsubmit="return confirm('Kembalikan sparepart {{ $sa->nama_sparepart }} ke katalog aktif?')">
                       @csrf
+<input type="hidden" name="harga_modal" value="0">
                       <button type="submit" style="padding:5px 11px;border-radius:8px;border:1px solid #6ee7b7;background:#ecfdf5;color:#047857;font-size:12px;font-weight:800;cursor:pointer;margin-right:4px;">↺ Kembalikan</button>
                     </form>
                   @else
@@ -1103,6 +1109,7 @@
                 <button type="button" data-type="audit_sp" data-id="{{ $sa->id }}" data-payload="{{ json_encode(['kode_sku' => $sa->kode_sku, 'nama_sparepart' => $sa->nama_sparepart, 'detail' => $sa->detail_perubahan]) }}" onclick="openLapEditFromBtn(this)" style="padding:5px 11px;border-radius:8px;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;font-size:12px;font-weight:700;cursor:pointer;margin-right:4px;">Edit</button>
                 <form action="{{ url('/pembina/laporan-crud/audit-sparepart/' . $sa->id . '/delete') }}" method="POST" style="display:inline;" onsubmit="return confirm('Hapus catatan audit sparepart {{ $sa->kode_sku }} ini?')">
                   @csrf
+<input type="hidden" name="harga_modal" value="0">
                   <button type="submit" style="padding:5px 11px;border-radius:8px;border:1px solid #fecaca;background:#fef2f2;color:#b91c1c;font-size:12px;font-weight:700;cursor:pointer;">Hapus</button>
                 </form>
               </td>
@@ -1127,6 +1134,7 @@
       </div>
       <form id="hgLapEditForm" method="POST" style="display:flex;flex-direction:column;gap:13px;">
         @csrf
+<input type="hidden" name="harga_modal" value="0">
         <div id="hgLapEditFields" style="display:flex;flex-direction:column;gap:12px;"></div>
         <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:6px;">
           <button type="button" onclick="closeLapEditModal()" style="height:39px;padding:0 16px;border-radius:10px;border:1px solid #cbd5e1;background:#ffffff;color:#334155;font-weight:700;cursor:pointer;">Batal</button>
@@ -1200,4 +1208,59 @@
   </script>
 @endif
 {{-- END_HG_PEMBINA_LAPORAN_ALL_LOGS --}}
+<style id="hg-modal-edit-fix">
+    /* Rapikan layout modal Edit Transaksi di Laporan Pembina */
+    [id*="edit" i] form,
+    [class*="modal" i] form {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 14px !important;
+        width: 100% !important;
+    }
+    [id*="edit" i] form > div,
+    [class*="modal" i] form > div {
+        width: 100% !important;
+        max-width: 100% !important;
+        grid-column: 1 / -1 !important;
+        margin-left: 0 !important;
+    }
+    [id*="edit" i] form input,
+    [id*="edit" i] form select,
+    [id*="edit" i] form textarea,
+    [class*="modal" i] form input,
+    [class*="modal" i] form select,
+    [class*="modal" i] form textarea {
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    [id*="edit" i] form > div:last-child,
+    [class*="modal" i] form > div:last-child {
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: flex-end !important;
+        align-items: center !important;
+        gap: 10px !important;
+        margin-top: 8px !important;
+        padding-top: 14px !important;
+        border-top: 1px solid #e2e8f0 !important;
+    }
+    [id*="edit" i] form > div:last-child button,
+    [class*="modal" i] form > div:last-child button {
+        width: auto !important;
+        min-width: 120px !important;
+        margin: 0 !important;
+    }
+    /* Tombol close X di pojok kanan atas modal agar tidak melebar */
+    [id*="edit" i] button[onclick*="close" i],
+    [id*="edit" i] button[type="button"]:first-of-type {
+        width: 36px !important;
+        height: 36px !important;
+        min-width: 36px !important;
+        padding: 0 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        border-radius: 10px !important;
+    }
+</style>
 @endsection
